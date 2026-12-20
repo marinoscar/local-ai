@@ -1,0 +1,11 @@
+# =============================================================================
+# Example: let the app compile WebAssembly (APP-OWNED, never applied as is)
+# =============================================================================
+# Copy this file to wasm-unsafe-eval.conf (the .example suffix keeps it inert).
+# It adds 'wasm-unsafe-eval' to script-src of the default policy, which lets the
+# page compile WebAssembly and nothing else (no JavaScript eval, no inline
+# script, no other origin). The value can only be 1: any other value adds
+# nothing (see the "WebAssembly opt-in" block in ../../csp.conf).
+# =============================================================================
+
+default 1;

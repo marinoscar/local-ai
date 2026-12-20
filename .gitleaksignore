@@ -5,3 +5,8 @@
 # A model id (qwen3.5-9b-q4km) in a variable named `key` in a spec: a test placeholder, not a credential. Fixed in the
 # next commit of the same PR (#395); this only silences the already-fixed historical commit.
 bec56af6eb9404e5a8ca0cb675480b95424f6ee2:apps/cloud/apps/api/src/localai/gateway/models/listing.spec.ts:generic-api-key:215
+#
+# The sha256 of a generated file in the platform-infra lock (apps/cloud/infra/platform-infra.lock.json, #613): the key
+# names `oauth-server.conf`, so the generic-api-key rule reads the hash as a credential. It is a content hash of a
+# public file written by `platform-infra sync`, not a secret.
+127153ea0eb79db7bf8bd4013465b31ca7e9eeab:apps/cloud/infra/platform-infra.lock.json:generic-api-key:36

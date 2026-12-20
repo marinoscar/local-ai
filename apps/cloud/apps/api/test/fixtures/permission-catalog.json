@@ -29,6 +29,18 @@
       "scope": "system"
     },
     {
+      "name": "db_backup:read",
+      "scope": "system"
+    },
+    {
+      "name": "db_backup:restore",
+      "scope": "system"
+    },
+    {
+      "name": "db_backup:write",
+      "scope": "system"
+    },
+    {
       "name": "gateway:admin",
       "scope": "system"
     },
@@ -74,6 +86,14 @@
     },
     {
       "name": "nodes:write",
+      "scope": "system"
+    },
+    {
+      "name": "oauth_clients:read",
+      "scope": "system"
+    },
+    {
+      "name": "oauth_clients:write",
       "scope": "system"
     },
     {
@@ -138,6 +158,14 @@
     },
     {
       "name": "rbac:manage",
+      "scope": "system"
+    },
+    {
+      "name": "software_update:read",
+      "scope": "system"
+    },
+    {
+      "name": "software_update:write",
       "scope": "system"
     },
     {

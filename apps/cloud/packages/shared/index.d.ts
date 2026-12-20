@@ -23,7 +23,8 @@ export type SliceId =
   | 'ai'
   | 'db-backup'
   | 'onboarding'
-  | 'telemetry';
+  | 'telemetry'
+  | 'software-update';
 /** Every optional slice the starter can mount, in mount order (dependencies first). */
 export declare const SLICE_IDS: readonly SliceId[];
 /** What each slice is and requires, in mount order. */

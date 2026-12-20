@@ -98,24 +98,25 @@ Notes:
 
 ```json
 {
-  "enabled": ["credentials", "storage", "email", "notifications", "ai"]
+  "enabled": ["credentials", "storage", "email", "notifications", "ai", "db-backup", "software-update"]
 }
 ```
-(`catalog` stays as the starter wrote it, minus the three deleted slices.)
+(`catalog` stays as the starter wrote it, minus the three deleted slices, plus `software-update` ported from the newer starter in #613.)
 
 | Slice | On? | Why |
 |---|---|---|
 | `credentials` | **on** | Encrypted store for node llama keys (§3.8) and, in phase 2, the Route53 key. Needs `SECRETS_ENCRYPTION_KEY` |
 | `email` | **on** | Required by `notifications`. Transport (SES or SMTP) is set in `/admin/settings/email`, never in `.env` |
 | `notifications` | **on** | Alert delivery: bell/inbox, Web Push, email (§4.9) |
-| `storage` | off | No uploads in v1. Turn on together with `db-backup` once an S3 bucket exists (§11) |
+| `storage` | **on** | Required by `ai` and `db-backup`. The bucket, region and key are set at `/admin/settings/storage`, never in `.env`; nothing is uploaded until an administrator sets them |
 | `sharing` | off, code deleted | No shared records |
 | `ai` | **on** (#570) | EAB's AI slice brokers external providers (OpenAI, Anthropic, Gemini, any OpenAI-compatible endpoint): providers, keys and models are set in Settings → AI, and AI stays off until an administrator switches it on there. The music page uses it (feature `localai_music`) only when **Use AI for music** is on too (§3.10). Our `/v1` gateway is a different thing and must not be confused with it |
-| `db-backup` | off | Needs `storage` (§11) |
+| `db-backup` | **on** (#613) | Database backups to object storage, and the "Back up first" option of a software update. A backup works only once storage is set up (§11) |
 | `exports` | off, code deleted | Nothing to export |
 | `onboarding` | off | One administrator; the wizard is our onboarding |
 | `android-app` | off, code deleted | No Android client |
 | `telemetry` | off | No GreptimeDB on the VPS today. The OTel SDK stays off (`OTEL_ENABLED=false`) |
+| `software-update` | **on** (#613) | Update the cloud from **Administration → Software update** (`/admin/settings/software-update`) instead of SSH. The API only writes a signed request into the update spool; the host runner (`laictl deploy runner`, installed by `laictl deploy install` and `deploy update`) runs the same `deploy update` on the VPS. Runbook 10, Part 9.3 |
 
 The always-mounted core (identity, settings, jobs, worker-node credentials and plane, Doctor, user-data) is what we build on.
 
@@ -1801,6 +1802,6 @@ Block allocation in the `LAI-CLD` area: **001–049** defined here (cloud-side c
 
 | Question | Proposed default |
 |---|---|
-| Back up the cloud DB with EAB `db-backup` (needs `storage` + an S3 bucket)? | **Off in v1.** The cloud is rebuildable: catalog is in git, nodes re-register, keys are re-sent on request. Lost on rebuild: gateway keys, usage history, audit. Revisit when an S3 bucket exists (turn on `storage` + `db-backup`, one line each in `slices.json`). |
+| Back up the cloud DB with EAB `db-backup` (needs `storage` + an S3 bucket)? | **On since #613**, so a software update can back up first. Backups still need a bucket set at `/admin/settings/storage`; until one exists, no backup runs and the update page reports "Back up first" as unavailable. The cloud stays rebuildable without a backup: catalog is in git, nodes re-register, keys are re-sent on request. Lost on rebuild: gateway keys, usage history, audit. |
 | Should viewers see the Lab at all? | Yes (lab:read is harmless and helps family members check the ark is ready). |
 | Notify by email for `warning` alerts? | Browser only for `warning`; email for `critical`. Implemented as the event's default channel set; users can change it in their notification preferences. |

@@ -5,7 +5,9 @@
     "storage",
     "email",
     "notifications",
-    "ai"
+    "ai",
+    "db-backup",
+    "software-update"
   ],
   "catalog": {
     "credentials": {
@@ -52,6 +54,12 @@
       "label": "Telemetry: OpenTelemetry export gate, GreptimeDB explorer, dashboard, metric groups",
       "requires": [
         "credentials"
+      ]
+    },
+    "software-update": {
+      "label": "Software update: update the deployed app from Administration or the API (host runner)",
+      "requires": [
+        "notifications"
       ]
     }
   }
