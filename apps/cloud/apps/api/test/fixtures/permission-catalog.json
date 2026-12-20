@@ -77,6 +77,14 @@
       "scope": "system"
     },
     {
+      "name": "oauth_clients:read",
+      "scope": "system"
+    },
+    {
+      "name": "oauth_clients:write",
+      "scope": "system"
+    },
+    {
       "name": "org_ai_config:read",
       "scope": "org"
     },

@@ -262,9 +262,21 @@
       "originId": "platform:0042_add_storage_migrations",
       "sha256": "8d37841523a5b4737379df567d5ad3feb37abb0f29dcef416cd34f20167ba181",
       "since": "1.0.0"
+    },
+    {
+      "localDir": "20261220133935_add_oauth_server",
+      "originId": "platform:0043_add_oauth_server",
+      "sha256": "cc1c32e853e0b559f27cdd2049862f3c5d7062a65506207b20fd3c24f1147d3e",
+      "since": "1.0.0"
+    },
+    {
+      "localDir": "20261220133936_add_software_update_runs",
+      "originId": "platform:0044_add_software_update_runs",
+      "sha256": "ce7257ad6313fea94b72e65e00298e805fdf5d985f1d87e2830d378fdf3b0c62",
+      "since": "1.0.0"
     }
   ],
-  "platformVersion": "0.1.0-next.31",
+  "platformVersion": "0.1.0-next.47",
   "rawSqlIndexes": [
     {
       "definition": "CREATE UNIQUE INDEX localai_alerts_one_active ON public.localai_alerts USING btree (COALESCE(node_id, '00000000-0000-0000-0000-000000000000'::uuid), kind) WHERE (state = 'active'::\"LocalaiAlertState\")",

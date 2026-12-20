@@ -1,4 +1,4 @@
-# GENERATED from @marinoscar/platform-infra@0.1.0-next.31 (compose) — do not edit; extend through an infra/compose/app.*.compose.yml overlay
+# GENERATED from @marinoscar/platform-infra@0.1.0-next.47 (compose) — do not edit; extend through an infra/compose/app.*.compose.yml overlay
 # Source of truth: @marinoscar/platform-infra/compose/vps.compose.yml; re-materialise with `npx platform-infra sync`
 # =============================================================================
 # Docker Compose - VPS Overrides
@@ -82,10 +82,26 @@ services:
     # wrote. The `:-` default keeps `docker compose config` working in a plain
     # checkout, where the path simply does not exist and the API reports the
     # document as absent -- which is the correct answer there.
+    #
+    # The update spool is the one WRITABLE mount, and the reason it differs
+    # from deploy-info above: the admin UI starts a software update by dropping
+    # a signed request file into it, so the API must write there. It already
+    # reports update progress, and the files it reads back (status, events) are
+    # the runner's, so writing here widens nothing beyond "start an update",
+    # which an administrator can do anyway. A forged or edited request does
+    # nothing: the host runner verifies an HMAC-SHA256 signature made with
+    # UPDATE_RUNNER_SECRET, which only this .env holds (no group-readable copy
+    # in the spool), and refuses anything unsigned, expired or replayed. The
+    # CLI creates the directory ahead of `up`, as it does deploy-info.
     volumes:
       - ${DEPLOY_ROOT:-./.deploy}/deploy-info:/app/deploy-info:ro
+      - ${DEPLOY_ROOT:-./.deploy}/update-spool:/app/update-spool
     environment:
       - DEPLOY_INFO_PATH=${DEPLOY_INFO_PATH:-/app/deploy-info/info.json}
+      # Software update from the admin UI: where the spool is mounted, and the
+      # signing key shared with the host runner. Empty = feature not configured.
+      - UPDATE_SPOOL_DIR=${UPDATE_SPOOL_DIR:-/app/update-spool}
+      - UPDATE_RUNNER_SECRET=${UPDATE_RUNNER_SECRET:-}
       # How the admin UI (re)deploys the telemetry containers with no shell
       # step (#567): the API asks the stack-agent below, over the internal
       # network. The API itself never sees the Docker socket.

@@ -93,6 +93,10 @@ model User {
   pushSubscriptions      PushSubscription[]      @relation("UserPushSubscriptions")
   broadcastsCreated      NotificationBroadcast[] @relation("BroadcastAuthor")
 
+  // composed from package:oauth.prisma
+  oauthClientsCreated OAuthClient[] @relation("OAuthClientCreatedBy")
+  oauthGrants         OAuthGrant[]  @relation("UserOAuthGrants")
+
   // composed from package:settings.prisma
   userSettings           UserSettings?
   settingsUpdates        SystemSettings[]        @relation("SettingsUpdater")
@@ -107,6 +111,10 @@ model User {
   grantsReceived      Grant[]       @relation("GrantGranteeUser")
   grantsRevoked       Grant[]       @relation("GrantRevokedBy")
   grantsGiven         Grant[]       @relation("GrantGrantedBy")
+
+  // composed from package:software-update.prisma
+  // Who requested each software update run (#1231). `SetNull` on delete.
+  softwareUpdateRuns SoftwareUpdateRun[] @relation("UserSoftwareUpdateRuns")
 
   // composed from package:storage.prisma
   storageObjects               StorageObject[]       @relation("UserStorageObjects")
@@ -490,6 +498,9 @@ model Organization {
 
   // composed from package:notifications.prisma
   notificationBroadcasts NotificationBroadcast[] @relation("BroadcastTargetOrg")
+
+  // composed from package:oauth.prisma
+  oauthGrants OAuthGrant[]
 
   // composed from package:settings.prisma
   settings OrgSettings?

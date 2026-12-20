@@ -334,6 +334,11 @@ model Job {
   // just the required other half of that one-to-one relation.
   backupRun DatabaseBackupRun?
 
+  // composed from package:software-update.prisma
+  // The `software_update_runs` row this job drove, if any. The other half of
+  // `SoftwareUpdateRun.jobId`.
+  softwareUpdateRun SoftwareUpdateRun?
+
   @@index([status, priority, createdAt])
   @@index([status, scheduledFor, priority, createdAt])
   // "Every job for this subject" / "is there already a job for this exact
