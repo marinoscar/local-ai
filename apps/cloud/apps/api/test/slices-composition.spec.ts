@@ -21,6 +21,7 @@ const PROBES: Readonly<Record<SliceId, { module: string; name: string }>> = {
   'db-backup': { module: '@marinoscar/platform-api/db-backup', name: 'DatabaseBackupRunnerService' },
   onboarding: { module: '@marinoscar/platform-api/onboarding', name: 'OnboardingService' },
   telemetry: { module: '@marinoscar/platform-api/telemetry', name: 'TelemetryQueryService' },
+  'software-update': { module: '@marinoscar/platform-api/software-update', name: 'SoftwareUpdateService' },
 };
 
 /** A permission only that slice's routes check: seeded exactly while the slice is on. */
@@ -30,6 +31,7 @@ const SEEDED_PERMISSION: Partial<Record<SliceId, string>> = {
   ai: 'ai_config:read',
   'db-backup': 'db_backup:read',
   telemetry: 'telemetry:read',
+  'software-update': 'software_update:read',
 };
 
 function closureOf(id: SliceId): SliceId[] {

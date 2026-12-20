@@ -14,6 +14,7 @@ import { emailSlice } from '../email/email.slice';
 import { notificationsSlice } from '../notifications/notifications.slice';
 import { onboardingSlice } from '../onboarding/onboarding.slice';
 import { storageSlice } from '../storage/storage.slice';
+import { softwareUpdateSlice } from '../software-update/software-update.slice';
 import { telemetrySlice } from '../telemetry/telemetry.slice';
 import type { ApiSlice, SliceId } from './slice';
 
@@ -26,4 +27,5 @@ export const ALL_SLICES: Readonly<Record<SliceId, ApiSlice>> = {
   'db-backup': dbBackupSlice,
   onboarding: onboardingSlice,
   telemetry: telemetrySlice,
+  'software-update': softwareUpdateSlice,
 };

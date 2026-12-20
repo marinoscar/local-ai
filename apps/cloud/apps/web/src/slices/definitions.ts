@@ -9,6 +9,7 @@ import { dbBackupWebSlice } from './db-backup';
 import { emailWebSlice } from './email';
 import { notificationsWebSlice } from './notifications';
 import { onboardingWebSlice } from './onboarding';
+import { softwareUpdateWebSlice } from './software-update';
 import { storageWebSlice } from './storage';
 import { telemetryWebSlice } from './telemetry';
 import type { SliceId, WebSlice } from './slice';
@@ -22,4 +23,5 @@ export const ALL_WEB_SLICES: Readonly<Record<SliceId, WebSlice>> = {
   'db-backup': dbBackupWebSlice,
   onboarding: onboardingWebSlice,
   telemetry: telemetryWebSlice,
+  'software-update': softwareUpdateWebSlice,
 };

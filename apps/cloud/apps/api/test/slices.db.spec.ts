@@ -24,6 +24,7 @@ const PROBES: readonly Probe[] = [
   { slice: 'db-backup', url: '/api/admin/db-backup/config' },
   { slice: 'onboarding', url: '/api/onboarding' },
   { slice: 'telemetry', url: '/api/admin/telemetry/config' },
+  { slice: 'software-update', url: '/api/admin/software-update' },
 ];
 
 let app: NestFastifyApplication;
